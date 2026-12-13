@@ -43,7 +43,10 @@ await micropip.install("pywidevine");
 // The requirement for the cryptography package which is defined in pyplayready's pyproject.toml
 // file is "^45.0.6", which is translated to 'cryptography<46.0.0,>=45.0.6'. In pyodide v314 we have
 // cryptography version 47, so tell micropip to relax that version requirement.
-await micropip.install("pyplayready", constraints=["cryptography>=45.0.6"]);
+// await micropip.install("pyplayready", constraints=["cryptography>=45.0.6"]);
+
+micropip.set_constraints(["cryptography>=45.0.6"])
+await micropip.install("pyplayready");
 console.log("Pyodide + pywidevine + pyplayready loaded");
 document.getElementById("loading").style.display = "none";
 pyodide.setDebug(true);
