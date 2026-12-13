@@ -31,7 +31,7 @@ _('[role=tab]').forEach(tab=> {
 });
 
 
-const myPackages = ["pycryptodome", "requests"];
+const myPackages = ["pycryptodome", "requests", "pyplayready"];
 let pyodide = await loadPyodide({ packages: myPackages });
 await pyodide.loadPackage("micropip");
 const micropip = pyodide.pyimport("micropip");
@@ -88,7 +88,6 @@ const b64 = {
 
 function downloadResult(ret, name) {
     console.log("downloadResult on object named " + name + " of length " + ret.length);
-    // let blob = new Blob([b64.decode(ret)], {type: "octet/stream"});
     let blob = new Blob([b64.decode(ret)], {type: "application/octet-stream"});
     let blobLink = URL.createObjectURL(blob);
     let a = document.createElement('a');
