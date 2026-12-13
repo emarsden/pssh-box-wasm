@@ -29,4 +29,5 @@ Some sample URLs for testing: [init1.mp4](https://refapp.hbbtv.org/videos/spring
 loaded, it will run fully offline.
 
 
+<script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"></script>
 <script type="module" src="../js/fetch-init.js"></script>

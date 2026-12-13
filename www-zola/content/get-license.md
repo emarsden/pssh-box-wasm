@@ -136,6 +136,6 @@ log visits (no web analytics, no cookies), but GitHub pages provides anonymized 
 
 
 
-<script src="https://cdn.jsdelivr.net/pyodide/v314.0.5/full/pyodide.js"></script>
+<script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"></script>
 <script type="module" src="../js/get-license.js"></script>
 

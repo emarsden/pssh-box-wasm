@@ -78,4 +78,5 @@ in Base 64 format.
 and runs fully inside your web browser (there is no server backend).
 
 
+<script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"></script>
 <script type="module" src="../js/generate-pssh.js"></script>

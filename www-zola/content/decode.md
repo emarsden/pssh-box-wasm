@@ -51,5 +51,6 @@ installed, run the commandline script safely sandboxed in a container as follows
     podman run --rm docker.io/google/shaka-packager:latest pssh-box.py --from-base64 <the-pssh>
 
 
+<script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"></script>
 <script type="module" src="../js/decode.js"></script>
 
