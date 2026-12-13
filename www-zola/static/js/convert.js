@@ -45,7 +45,7 @@ await micropip.install("pywidevine");
 // cryptography version 47, so tell micropip to relax that version requirement.
 // await micropip.install("pyplayready", constraints=["cryptography>=45.0.6"]);
 
-micropip.set_constraints(["cryptography=47.0.0"])
+micropip.set_constraints(["cryptography==47.0.0"])
 await micropip.install("pyplayready");
 console.log("Pyodide + pywidevine + pyplayready loaded");
 document.getElementById("loading").style.display = "none";
