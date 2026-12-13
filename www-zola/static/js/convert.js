@@ -31,7 +31,7 @@ _('[role=tab]').forEach(tab=> {
 });
 
 
-const myPackages = ["pycryptodome", "requests", "pyplayready"];
+const myPackages = ["pycryptodome", "requests"];
 let pyodide = await loadPyodide({ packages: myPackages });
 await pyodide.loadPackage("micropip");
 const micropip = pyodide.pyimport("micropip");
@@ -40,7 +40,8 @@ const micropip = pyodide.pyimport("micropip");
 await micropip.install("../pkg/construct-2.8.8-py2.py3-none-any.whl");
 await micropip.install("pyodide-http");
 await micropip.install("pywidevine");
-console.log("Pyodide + pywidevine loaded");
+await micropip.install("pyplayready");
+console.log("Pyodide + pywidevine + pyplayready loaded");
 document.getElementById("loading").style.display = "none";
 pyodide.setDebug(true);
 
