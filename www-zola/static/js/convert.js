@@ -31,7 +31,7 @@ _('[role=tab]').forEach(tab=> {
 });
 
 
-const myPackages = ["pycryptodome", "requests"];
+const myPackages = ["pycryptodome", "cryptography", "requests"];
 let pyodide = await loadPyodide({ packages: myPackages });
 await pyodide.loadPackage("micropip");
 const micropip = pyodide.pyimport("micropip");
@@ -40,7 +40,10 @@ const micropip = pyodide.pyimport("micropip");
 await micropip.install("../pkg/construct-2.8.8-py2.py3-none-any.whl");
 await micropip.install("pyodide-http");
 await micropip.install("pywidevine");
-await micropip.install("pyplayready");
+// The requirement for the cryptography package which is defined in pyplayready's pyproject.toml
+// file is "^45.0.6", which is translated to 'cryptography<46.0.0,>=45.0.6'. In pyodide v314 we have
+// cryptography version 47, so tell micropip to relax that version requirement.
+await micropip.install("pyplayready", constraints=["cryptography>=45.0.6"]);
 console.log("Pyodide + pywidevine + pyplayready loaded");
 document.getElementById("loading").style.display = "none";
 pyodide.setDebug(true);
