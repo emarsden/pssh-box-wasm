@@ -31,14 +31,10 @@ jobs:
         with:
            targets: wasm32-unknown-unknown
 
-      - name: Install protoc compiler
+      - name: Install protoc compiler and wasm-pack
         run: |
           sudo apt-get update
-          sudo apt-get install protobuf-compiler
-
-      - uses: jetli/wasm-pack-action@v0.4.0
-        with:
-           version: 'latest'
+          sudo apt-get install protobuf-compiler wasm-pack
 
       - uses: taiki-e/install-action@v2.90.16
         with:
