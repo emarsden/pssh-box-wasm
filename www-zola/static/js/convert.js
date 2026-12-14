@@ -8,26 +8,26 @@ const _ = el => [...document.querySelectorAll(el)];
 _('[role=tab]')[0].setAttribute('aria-current', true);
 
 _('[role=tab]').forEach(tab=> {
-  tab.addEventListener('click', (e) => {
+    tab.addEventListener('click', (e) => {
         e.preventDefault();
 
         !e.target.hasAttribute('aria-current') ?
-        e.target.setAttribute('aria-current', true) :
-        null;
+            e.target.setAttribute('aria-current', true) :
+            null;
 
         _('[role=tab]').forEach(t=> {
-          t.hasAttribute('aria-current') && t != e.target ?
-          t.removeAttribute('aria-current') :
-          null;
+            t.hasAttribute('aria-current') && t != e.target ?
+                t.removeAttribute('aria-current') :
+                null;
         });
 
         _('[role=tabpanel]').forEach(tp=> {
-          _('[role=tabpanel]').indexOf(tp) == _('[role=tab]').indexOf(e.target) ?
-          tp.removeAttribute('hidden') :
-          tp.setAttribute('hidden', true);
+            _('[role=tabpanel]').indexOf(tp) == _('[role=tab]').indexOf(e.target) ?
+                tp.removeAttribute('hidden') :
+                tp.setAttribute('hidden', true);
         });
 
-  });
+    });
 });
 
 
@@ -40,13 +40,21 @@ const micropip = pyodide.pyimport("micropip");
 await micropip.install("../pkg/construct-2.8.8-py2.py3-none-any.whl");
 await micropip.install("pyodide-http");
 await micropip.install("pywidevine");
+
 // The requirement for the cryptography package which is defined in pyplayready's pyproject.toml
 // file is "^45.0.6", which is translated to 'cryptography<46.0.0,>=45.0.6'. In pyodide v314 we have
-// cryptography version 47, so tell micropip to relax that version requirement.
-// await micropip.install("pyplayready", constraints=["cryptography>=45.0.6"]);
-
-micropip.set_constraints(["cryptography==47.0.0"])
-await micropip.install("pyplayready");
+// cryptography version 47. The constraints argument in micropip.install(), and the
+// micropip.set_contraints() method, do not make it possible to override constraints specified by a
+// package by making them more relaxed; it only allows the user to make a constraint more narrow. So
+// we have to install the dependencies of the pyplayready package manually, then install pyplayready
+// with dependency resolution disabled.
+await micropip.install("requests");
+await micropip.install("ECPy");
+await micropip.install("click");
+await micropip.install("PyYAML");
+await micropip.install("aiohttp");
+await micropip.install("platformdirs");
+await micropip.install("pyplayready", deps=False);
 console.log("Pyodide + pywidevine + pyplayready loaded");
 document.getElementById("loading").style.display = "none";
 pyodide.setDebug(true);
