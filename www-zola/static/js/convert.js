@@ -55,7 +55,9 @@ await micropip.install("PyYAML");
 await micropip.install("aiohttp");
 await micropip.install("platformdirs");
 await micropip.install("cryptography");
-await micropip.install("https://files.pythonhosted.org/packages/62/b7/9cd1ba51df6e77ee5cb775aee63d44ee36aaaf6ebe524bf67831725742e6/pyplayready-0.8.5-py3-none-any.whl", {deps: false});
+// This is a version of the pyplayready library with a modified METADATA file where the version
+// constraint on the cryptography library has been removed.
+await micropip.install("https://risk-engineering.org/emarsden/tmp/pyplayready-0.8.5-py3-none-any.whl", {deps: false});
 console.log("Pyodide + pywidevine + pyplayready loaded");
 document.getElementById("loading").style.display = "none";
 pyodide.setDebug(true);
