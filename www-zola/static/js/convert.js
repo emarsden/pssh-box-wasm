@@ -54,6 +54,7 @@ await micropip.install("click");
 await micropip.install("PyYAML");
 await micropip.install("aiohttp");
 await micropip.install("platformdirs");
+await micropip.install("cryptography");
 await micropip.install("https://files.pythonhosted.org/packages/62/b7/9cd1ba51df6e77ee5cb775aee63d44ee36aaaf6ebe524bf67831725742e6/pyplayready-0.8.5-py3-none-any.whl", {deps: false});
 console.log("Pyodide + pywidevine + pyplayready loaded");
 document.getElementById("loading").style.display = "none";
