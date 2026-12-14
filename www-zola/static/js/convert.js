@@ -54,7 +54,7 @@ await micropip.install("click");
 await micropip.install("PyYAML");
 await micropip.install("aiohttp");
 await micropip.install("platformdirs");
-await micropip.install("pyplayready", deps=False);
+await micropip.install("pyplayready", deps=false);
 console.log("Pyodide + pywidevine + pyplayready loaded");
 document.getElementById("loading").style.display = "none";
 pyodide.setDebug(true);
