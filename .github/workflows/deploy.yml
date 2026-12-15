@@ -31,10 +31,14 @@ jobs:
         with:
            targets: wasm32-unknown-unknown
 
-      - name: Install protoc compiler and wasm-pack
+      - name: Install protoc compiler
         run: |
           sudo apt-get update
-          sudo apt-get install protobuf-compiler wasm-pack
+          sudo apt-get install protobuf-compiler
+
+      # wasm-pack is not packaged in Ubuntu 2026.04
+      - name: Build wasm-pack
+        run: cargo install wasm-pack
 
       - uses: taiki-e/install-action@v2.90.16
         with:
