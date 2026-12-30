@@ -76,7 +76,7 @@ and https://reference.dashif.org/dash.js/latest/samples/drm/license-wrapping.htm
     <tt>Content-Length</tt>) cannot be set.</small>
   </label>
   <label><abbr title="Content Decryption Module">CDM</abbr> device in WVD format (required)
-    <input id="wvd" type="file" required aria-invalid="true"/>
+    <input id="wvd" type="file" required aria-invalid="true" accept=".wvd"/>
     <small>Your quest to obtain a valid CDM (Widevine device file) is not something that we can 
     help you with here. Those who seek guidance often ask their favorite search engine. Please note
     that your WVD stays on your local machine; it is not uploaded anywhere (verify this by checking
